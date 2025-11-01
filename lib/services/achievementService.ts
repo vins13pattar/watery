@@ -73,7 +73,6 @@ export async function unlockAchievement(
       achievement.achievementType = achievementType;
       achievement.unlockedAt = Date.now();
       achievement.syncStatus = 'pending';
-      achievement.createdAt = new Date();
     });
   });
 }

@@ -28,8 +28,6 @@ export async function getOrCreateUser(): Promise<User> {
         config.defaultClimate
       );
       user.syncStatus = 'pending';
-      user.createdAt = new Date();
-      user.updatedAt = new Date();
     });
   });
 }
@@ -79,7 +77,6 @@ export async function updateUser(
       }
       
       u.syncStatus = 'pending';
-      u.updatedAt = new Date();
     });
   });
 }

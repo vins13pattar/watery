@@ -25,8 +25,6 @@ export async function getOrCreateStreak(userId: string): Promise<Streak> {
       streak.longestStreak = 0;
       streak.lastDate = 0;
       streak.syncStatus = 'pending';
-      streak.createdAt = new Date();
-      streak.updatedAt = new Date();
     });
   });
 }
@@ -69,7 +67,6 @@ export async function updateStreak(userId: string): Promise<Streak> {
       }
       
       s.syncStatus = 'pending';
-      s.updatedAt = new Date();
     });
     
     return streak;

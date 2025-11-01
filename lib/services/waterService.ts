@@ -18,7 +18,6 @@ export async function addWaterIntake(
       intake.timestamp = timestamp ?? Date.now();
       intake.glassSizeId = glassSizeId;
       intake.syncStatus = 'pending';
-      intake.createdAt = new Date();
     });
   });
 }
