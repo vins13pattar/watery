@@ -52,6 +52,24 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
     };
   }
   
+  // Fix for @react-native/virtualized-lists resolution issue
+  // Metro sometimes looks in react-native/node_modules/@react-native/ but the package is hoisted to root
+  if (moduleName === '@react-native/virtualized-lists') {
+    try {
+      // Try to resolve from root node_modules first
+      const rootResolve = defaultResolver.resolve(
+        { ...context, resolveRequest: undefined },
+        moduleName,
+        platform
+      );
+      if (rootResolve) {
+        return rootResolve;
+      }
+    } catch (e) {
+      // Fall through to default resolver
+    }
+  }
+  
   // Use Metro's default resolver (which will prefer .native.js files automatically)
   // For React Native platforms, Metro will automatically use index.native.js over index.js
   return defaultResolver.resolve(context, moduleName, platform);

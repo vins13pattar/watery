@@ -11,16 +11,16 @@
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
-    "@nozbe/watermelondb": "^0.27.1",
-    "@nozbe/with-observables": "^1.6.0",
+    "@legendapp/list": "^2.0.14",
     "@react-native-picker/picker": "2.11.1",
+    "@react-native/virtualized-lists": "^0.81.5",
     "@react-navigation/bottom-tabs": "^7.4.0",
     "@react-navigation/elements": "^2.6.3",
     "@react-navigation/native": "^7.1.8",
     "clsx": "^2.1.1",
     "date-fns": "^3.6.0",
     "expo": "~54.0.20",
-    "expo-background-fetch": "~14.0.7",
+    "expo-background-task": "~1.0.8",
     "expo-constants": "~18.0.10",
     "expo-font": "~14.0.9",
     "expo-haptics": "~15.0.7",
@@ -52,8 +52,6 @@
     "zustand": "^4.5.7"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-class-properties": "^7.18.6",
-    "@morrowdigital/watermelondb-expo-plugin": "^2.3.3",
     "@types/react": "~19.1.0",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~10.0.0",

@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Platform } from 'react-native';
 // @ts-ignore - Picker may not have types
 import { Picker } from '@react-native-picker/picker';
-import type { ActivityLevel, ClimateType } from '@/lib/db/models/User';
+import type { ActivityLevel, ClimateType } from '@/lib/db/types';
 import { cn } from '@/lib/utils';
 import { isValidWeight, isValidHeight, isValidAge } from '@/lib/utils/validators';
 import { config } from '@/constants/config';

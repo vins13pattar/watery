@@ -1,22 +1,18 @@
-import * as React from 'react';
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { initDatabase } from '@/lib/db/database';
+import { useOnboarding } from '@/lib/hooks/useOnboarding';
+import { registerBackgroundFetch } from '@/lib/tasks/taskManager';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import '../global.css';
+import * as React from 'react';
+import 'react-native-gesture-handler';
 import 'react-native-reanimated';
-import { database } from '@/lib/db/database';
-import { registerBackgroundFetch } from '@/lib/tasks/taskManager';
-import { useOnboarding } from '@/lib/hooks/useOnboarding';
-import { ErrorBoundary } from '@/lib/utils/errorBoundary';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import '../global.css';
 
 export const unstable_settings = {
   anchor: '(tabs)',
 };
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
   const segments = useSegments();
   const router = useRouter();
   const { needsOnboarding, loading: onboardingLoading } = useOnboarding();
@@ -25,7 +21,8 @@ export default function RootLayout() {
     // Initialize database and background tasks
     const init = async () => {
       try {
-        // Database is already initialized when imported
+        // Initialize SQLite database
+        await initDatabase();
         await registerBackgroundFetch();
         // Import notification service to initialize notification handler
         await import('@/lib/services/notificationService');
@@ -49,15 +46,17 @@ export default function RootLayout() {
   }, [needsOnboarding, onboardingLoading, segments]);
 
   return (
-    <ErrorBoundary>
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <Stack>
-          <Stack.Screen name="onboarding" options={{ headerShown: false }} />
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="settings" options={{ presentation: 'modal', title: 'Settings' }} />
-        </Stack>
-        <StatusBar style="auto" />
-      </ThemeProvider>
-    </ErrorBoundary>
+    <>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+        }}
+      >
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="onboarding/index" />
+        <Stack.Screen name="settings/index" options={{ presentation: 'modal', title: 'Settings' }} />
+      </Stack>
+      <StatusBar style="auto" />
+    </>
   );
 }

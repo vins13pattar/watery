@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { getClimateFromTemperature } from '@/constants/waterGoals';
-import type { ClimateType } from '@/lib/db/models/User';
+import type { ClimateType } from '@/lib/db/types';
 
 const OPENWEATHER_API_KEY =
   process.env.EXPO_PUBLIC_OPENWEATHER_API_KEY ||

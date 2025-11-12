@@ -1,25 +1,26 @@
-import { database } from '@/lib/db/database';
-import Achievement from '@/lib/db/models/Achievement';
+import { 
+  createAchievement, 
+  getAchievementsByUserId, 
+  hasAchievement 
+} from '@/lib/db/repositories/achievementRepository';
+import { getUserById } from '@/lib/db/repositories/userRepository';
 import { getTotalWaterIntakeForDay, getAllWaterIntakes } from './waterService';
 import { getCurrentStreak } from './streakService';
-import { getDayRange, getWeekRange } from '@/lib/utils/dateUtils';
-import type { AchievementType } from '@/lib/db/models/Achievement';
-import User from '@/lib/db/models/User';
+import type { Achievement, AchievementType } from '@/lib/db/types';
 
 /**
  * Check and unlock achievements for a user
  */
 export async function checkAndUnlockAchievements(userId: string): Promise<Achievement[]> {
-  const user = await database.get<User>('users').find(userId);
+  const user = await getUserById(userId);
+  if (!user) {
+    throw new Error('User not found');
+  }
+
   const unlocked: Achievement[] = [];
   
   // Check each achievement type
-  const achievements = await database
-    .get<Achievement>('achievements')
-    .query()
-    .fetch()
-    .then((a) => a.filter((ach) => ach.userId === userId));
-  
+  const achievements = await getAchievementsByUserId(userId);
   const unlockedTypes = new Set(achievements.map((a) => a.achievementType));
   
   // Check first_glass
@@ -67,13 +68,19 @@ export async function unlockAchievement(
   userId: string,
   achievementType: AchievementType
 ): Promise<Achievement> {
-  return await database.write(async () => {
-    return await database.get<Achievement>('achievements').create((achievement) => {
-      achievement.userId = userId;
-      achievement.achievementType = achievementType;
-      achievement.unlockedAt = Date.now();
-      achievement.syncStatus = 'pending';
-    });
+  // Check if already unlocked
+  const alreadyHas = await hasAchievement(userId, achievementType);
+  if (alreadyHas) {
+    // Return existing achievement
+    const achievements = await getAchievementsByUserId(userId);
+    const existing = achievements.find(a => a.achievementType === achievementType);
+    if (existing) return existing;
+  }
+
+  return await createAchievement({
+    userId,
+    achievementType,
+    unlockedAt: Date.now(),
   });
 }
 
@@ -81,10 +88,5 @@ export async function unlockAchievement(
  * Get all achievements for a user
  */
 export async function getUserAchievements(userId: string): Promise<Achievement[]> {
-  return await database
-    .get<Achievement>('achievements')
-    .query()
-    .fetch()
-    .then((a) => a.filter((ach) => ach.userId === userId));
+  return await getAchievementsByUserId(userId);
 }
-

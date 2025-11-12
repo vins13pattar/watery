@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { pushToCloud, pullFromCloud } from '@/lib/services/syncService';
 import { cloudApiClient } from '@/lib/api/cloudClient';
-import User from '@/lib/db/models/User';
+import type { User } from '@/lib/db/types';
 
 export interface SyncStatus {
   syncing: boolean;

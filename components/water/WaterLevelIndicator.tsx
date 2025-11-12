@@ -1,12 +1,11 @@
 import * as React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withTiming,
   interpolate,
 } from 'react-native-reanimated';
-import { formatWaterAmount } from '@/lib/utils/calculations';
 import { cn } from '@/lib/utils';
 
 export interface WaterLevelIndicatorProps {
@@ -27,6 +26,14 @@ export function WaterLevelIndicator({ current, goal, className }: WaterLevelIndi
     const height = interpolate(waterLevel.value, [0, 100], [0, 100]);
     return {
       height: `${height}%`,
+      opacity: waterLevel.value > 0 ? 0.85 : 0,
+    };
+  });
+
+  const glowStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(waterLevel.value, [0, 100], [0, 0.3]);
+    return {
+      opacity,
     };
   });
 
@@ -34,7 +41,19 @@ export function WaterLevelIndicator({ current, goal, className }: WaterLevelIndi
 
   return (
     <View className={cn('w-full', className)}>
-      <View className="relative h-48 overflow-hidden rounded-2xl border-2 border-primary-300 bg-primary-100 dark:border-primary-700 dark:bg-primary-900/30">
+      <View className="relative h-64 tablet:h-72 overflow-hidden rounded-3xl border-2 border-cyan-300 bg-cyan-50/90 dark:border-cyan-800/50 dark:bg-cyan-950/50 shadow-xl shadow-cyan-200/50 dark:shadow-cyan-900/50">
+        {/* Glow effect */}
+        <Animated.View
+          className="absolute inset-0"
+          style={[
+            glowStyle,
+            {
+              backgroundColor: '#4DD0E1',
+              borderRadius: 24,
+            },
+          ]}
+        />
+        
         {/* Water level animation */}
         <Animated.View
           className="absolute bottom-0 w-full"
@@ -42,30 +61,30 @@ export function WaterLevelIndicator({ current, goal, className }: WaterLevelIndi
             animatedStyle,
             {
               backgroundColor: '#4DD0E1',
-              borderBottomLeftRadius: 14,
-              borderBottomRightRadius: 14,
-              opacity: 0.8,
+              borderBottomLeftRadius: 22,
+              borderBottomRightRadius: 22,
             },
           ]}
-        />
+        >
+          {/* Shimmer effect */}
+          <View className="absolute inset-0" style={{ backgroundColor: 'rgba(255, 255, 255, 0.2)' }} />
+        </Animated.View>
         
-        {/* Wave effect overlay */}
-        <View className="absolute inset-0 items-center justify-center">
-          <Text className="z-10 text-4xl font-bold text-gray-700 dark:text-gray-300">
-            {formatWaterAmount(current)}
-          </Text>
-          <Text className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            {percentage}%
-          </Text>
-        </View>
-
         {/* Goal marker line */}
         {percentage < 100 && (
           <View
-            className="absolute left-0 right-0 h-0.5 bg-primary-500 opacity-50"
+            className="absolute left-0 right-0 h-1 bg-cyan-600/70 dark:bg-cyan-500/60"
             style={{ bottom: `${(goal / goal) * 100}%` }}
           />
         )}
+
+        {/* Subtle pattern overlay */}
+        <View className="absolute inset-0 opacity-5" 
+          style={{
+            backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)',
+            backgroundSize: '20px 20px',
+          }}
+        />
       </View>
     </View>
   );

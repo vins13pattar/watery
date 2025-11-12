@@ -1,5 +1,4 @@
-import User from '@/lib/db/models/User';
-import type { ActivityLevel, ClimateType } from '@/lib/db/models/User';
+import type { User, ActivityLevel, ClimateType } from '@/lib/db/types';
 import { cloudApiClient } from '@/lib/api/cloudClient';
 import { API_ENDPOINTS } from '@/lib/api/endpoints';
 

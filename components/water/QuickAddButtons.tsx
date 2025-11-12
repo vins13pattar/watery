@@ -1,9 +1,18 @@
-import * as React from 'react';
-import { View, Pressable, Text } from 'react-native';
-import * as Haptics from 'expo-haptics';
 import { GLASS_SIZES } from '@/constants/glassSizes';
-import { formatWaterAmount } from '@/lib/utils/calculations';
 import { cn } from '@/lib/utils';
+import { formatWaterAmount } from '@/lib/utils/calculations';
+import * as Haptics from 'expo-haptics';
+import * as React from 'react';
+import { Pressable, Text, View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSequence,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export interface QuickAddButtonsProps {
   onAddWater: (amountMl: number, glassSizeId?: string) => void;
@@ -18,33 +27,81 @@ export function QuickAddButtons({ onAddWater, className }: QuickAddButtonsProps)
 
   return (
     <View className={cn('w-full', className)}>
-      <Text className="mb-3 text-sm font-semibold text-gray-700 dark:text-gray-300">
+      <Text className="mb-5 text-xl font-black text-gray-900 dark:text-gray-100">
         Quick Add
       </Text>
-      <View className="flex-row flex-wrap gap-3 tablet:gap-4">
-        {GLASS_SIZES.map((glass) => (
-          <Pressable
+      <View className="flex-row flex-wrap gap-3">
+        {GLASS_SIZES.map((glass, index) => (
+          <GlassButton
             key={glass.id}
+            glass={glass}
+            index={index}
             onPress={() => handleAddWater(glass.amountMl, glass.id)}
-            className={cn(
-              'flex-1 min-w-[100px] tablet:min-w-[140px] desktop:min-w-[160px]',
-              'items-center justify-center rounded-xl border-2',
-              'border-primary-300 bg-primary-50 p-4 tablet:p-5',
-              'active:bg-primary-100 dark:border-primary-700 dark:bg-primary-900/30',
-              'dark:active:bg-primary-900/50'
-            )}
-          >
-            <Text className="mb-1 text-2xl">💧</Text>
-            <Text className="text-sm font-semibold text-primary-700 dark:text-primary-300">
-              {formatWaterAmount(glass.amountMl)}
-            </Text>
-            <Text className="text-xs text-primary-600 dark:text-primary-400">
-              {glass.name}
-            </Text>
-          </Pressable>
+          />
         ))}
       </View>
     </View>
+  );
+}
+
+function GlassButton({
+  glass,
+  index,
+  onPress,
+}: {
+  glass: typeof GLASS_SIZES[0];
+  index: number;
+  onPress: () => void;
+}) {
+  const scale = useSharedValue(1);
+  const opacity = useSharedValue(1);
+
+  React.useEffect(() => {
+    opacity.value = withTiming(1, { duration: 300, delay: index * 50 });
+  }, []);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+    opacity: opacity.value,
+  }));
+
+  const handlePressIn = () => {
+    scale.value = withSpring(0.95, { damping: 15, stiffness: 300 });
+  };
+
+  const handlePressOut = () => {
+    scale.value = withSequence(
+      withSpring(1.05, { damping: 15, stiffness: 300 }),
+      withSpring(1, { damping: 15, stiffness: 300 })
+    );
+  };
+
+  return (
+    <AnimatedPressable
+      onPress={onPress}
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
+      style={[animatedStyle, { width: '48%' }]}
+      className={cn(
+        'items-center justify-center rounded-2xl border-2',
+        'border-cyan-500 bg-cyan-100',
+        'py-5 px-4 shadow-lg shadow-cyan-300/40',
+        'dark:border-cyan-700/60 dark:bg-cyan-900/40',
+        'dark:shadow-cyan-900/30',
+        'active:border-cyan-600 active:bg-cyan-200',
+        'dark:active:border-cyan-600 dark:active:bg-cyan-900/60'
+      )}
+    >
+      <View className="mb-3 h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-cyan-200 to-blue-200 shadow-inner dark:from-cyan-800/50 dark:to-blue-800/50">
+        <Text className="text-3xl">💧</Text>
+      </View>
+      <Text className="text-2xl font-black text-cyan-900 dark:text-cyan-100">
+        {formatWaterAmount(glass.amountMl)}
+      </Text>
+      <Text className="mt-1 text-sm font-semibold text-cyan-800 dark:text-cyan-300">
+        {glass.name}
+      </Text>
+    </AnimatedPressable>
   );
 }
 

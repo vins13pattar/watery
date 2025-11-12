@@ -77,14 +77,16 @@ export async function scheduleWaterReminders(
       repeats: true,
     };
     
+    // Create notification content without priority (channel handles importance on Android)
+    const notificationContent: Notifications.NotificationContentInput = {
+      title: '💧 Time to hydrate!',
+      body: "Don't forget to drink water and stay hydrated!",
+      sound: true,
+      categoryIdentifier: 'WATER_REMINDER',
+    };
+
     await Notifications.scheduleNotificationAsync({
-      content: {
-        title: '💧 Time to hydrate!',
-        body: "Don't forget to drink water and stay hydrated!",
-        sound: true,
-        priority: Notifications.AndroidNotificationPriority.HIGH,
-        categoryIdentifier: 'WATER_REMINDER',
-      },
+      content: notificationContent,
       trigger,
     });
   }
@@ -94,12 +96,15 @@ export async function scheduleWaterReminders(
  * Send immediate notification
  */
 export async function sendNotification(title: string, body: string): Promise<void> {
+  // Create notification content without priority (channel handles importance on Android)
+  const notificationContent: Notifications.NotificationContentInput = {
+    title,
+    body,
+    sound: true,
+  };
+
   await Notifications.scheduleNotificationAsync({
-    content: {
-      title,
-      body,
-      sound: true,
-    },
+    content: notificationContent,
     trigger: null, // Immediate
   });
 }

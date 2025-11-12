@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { getWaterIntakeForRange, getAllWaterIntakes } from '@/lib/services/waterService';
 import { getWeekRange, getMonthRange, getDayRange } from '@/lib/utils/dateUtils';
 import { startOfWeek, endOfWeek, eachWeekOfInterval, format, subWeeks } from 'date-fns';
+import { dataCache, createCacheKey } from '@/lib/utils/cache';
 
 export interface DailyData {
   date: Date;
@@ -42,6 +43,24 @@ export function useReports(userId: string) {
 
   const loadReports = async () => {
     try {
+      // Check cache first
+      const cacheKey = createCacheKey('reports', userId);
+      const cached = dataCache.get<{
+        daily: DailyData[];
+        weekly: WeeklyData[];
+        monthly: MonthlyData[];
+        stats: ReportStats | null;
+      }>(cacheKey);
+
+      if (cached) {
+        setDailyData(cached.daily);
+        setWeeklyData(cached.weekly);
+        setMonthlyData(cached.monthly);
+        setStats(cached.stats);
+        setLoading(false);
+        return;
+      }
+
       setLoading(true);
       
       // Get all water intakes
@@ -119,13 +138,22 @@ export function useReports(userId: string) {
       ).size;
       const goalMetDays = monthly.filter((day) => day.amount >= day.goal).length;
 
-      setStats({
+      const statsData = {
         totalConsumed,
         averageDaily: totalConsumed / (uniqueDays || 1),
         bestStreak: 0, // Will be populated from useStreaks hook in component
         totalDays: uniqueDays,
         goalMetDays,
-      });
+      };
+      setStats(statsData);
+
+      // Cache for 2 minutes (reuse cacheKey from above)
+      dataCache.set(cacheKey, {
+        daily: last7Days,
+        weekly: weeks,
+        monthly: monthly,
+        stats: statsData,
+      }, 120000);
     } catch (error) {
       console.error('Error loading reports:', error);
     } finally {

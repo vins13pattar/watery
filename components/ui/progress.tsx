@@ -32,7 +32,7 @@ export function Progress({
   return (
     <View
       className={cn(
-        'h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-gray-800',
+        'h-2 w-full overflow-hidden rounded-full bg-gray-300 dark:bg-gray-800/60',
         className,
         trackClassName
       )}
@@ -40,7 +40,7 @@ export function Progress({
     >
       <Animated.View
         className={cn(
-          'h-full rounded-full bg-primary-500 dark:bg-primary-400',
+          'h-full rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 shadow-lg dark:from-cyan-400 dark:to-blue-400',
           fillClassName
         )}
         style={animatedStyle}

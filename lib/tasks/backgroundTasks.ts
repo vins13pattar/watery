@@ -1,5 +1,6 @@
 import * as TaskManager from 'expo-task-manager';
-import * as BackgroundFetch from 'expo-background-fetch';
+// TODO: Uncomment after installing expo-background-task
+// import * as BackgroundTask from 'expo-background-task';
 import * as Location from 'expo-location';
 import { getWeatherData } from '@/lib/services/weatherService';
 import { getOrCreateUser, updateUser } from '@/lib/services/userService';
@@ -8,7 +9,14 @@ import { pushToCloud } from '@/lib/services/syncService';
 const BACKGROUND_FETCH_TASK = 'background-fetch';
 const LOCATION_TASK = 'location-update';
 
-// Background fetch task for syncing and weather updates
+// Temporary result enum until expo-background-task is installed
+enum BackgroundTaskResult {
+  NewData = 1,
+  NoData = 2,
+  Failed = 3,
+}
+
+// Background task for syncing and weather updates
 TaskManager.defineTask(BACKGROUND_FETCH_TASK, async () => {
   try {
     const user = await getOrCreateUser();
@@ -32,10 +40,14 @@ TaskManager.defineTask(BACKGROUND_FETCH_TASK, async () => {
       console.log('Background sync failed:', syncError);
     }
     
-    return BackgroundFetch.BackgroundFetchResult.NewData;
+    // TODO: After installing expo-background-task, replace with:
+    // return BackgroundTask.BackgroundTaskResult.NewData;
+    return BackgroundTaskResult.NewData;
   } catch (error) {
-    console.error('Background fetch error:', error);
-    return BackgroundFetch.BackgroundFetchResult.Failed;
+    console.error('Background task error:', error);
+    // TODO: After installing expo-background-task, replace with:
+    // return BackgroundTask.BackgroundTaskResult.Failed;
+    return BackgroundTaskResult.Failed;
   }
 });
 
@@ -69,30 +81,48 @@ TaskManager.defineTask(LOCATION_TASK, async ({ data, error }) => {
 });
 
 /**
- * Register background fetch task
+ * Register background task
+ * Uses expo-background-task (replacement for deprecated expo-background-fetch)
+ * Utilizes WorkManager on Android and BGTaskScheduler on iOS
+ * 
+ * TODO: After installing expo-background-task, uncomment the implementation
  */
 export async function registerBackgroundFetch(): Promise<void> {
   try {
-    await BackgroundFetch.registerTaskAsync(BACKGROUND_FETCH_TASK, {
-      minimumInterval: 15 * 60, // 15 minutes
-      stopOnTerminate: false,
-      startOnBoot: true,
-    });
-    console.log('Background fetch registered');
+    // TODO: Uncomment after installing expo-background-task
+    // await BackgroundTask.registerTaskAsync(BACKGROUND_FETCH_TASK, {
+    //   minimumInterval: 15 * 60, // 15 minutes (minimum allowed is 15 minutes)
+    // });
+    console.log('Background task registration pending - install expo-background-task first');
   } catch (error) {
-    console.error('Error registering background fetch:', error);
+    console.error('Error registering background task:', error);
   }
 }
 
 /**
- * Unregister background fetch task
+ * Unregister background task
+ * 
+ * TODO: After installing expo-background-task, uncomment the implementation
  */
 export async function unregisterBackgroundFetch(): Promise<void> {
   try {
-    await BackgroundFetch.unregisterTaskAsync(BACKGROUND_FETCH_TASK);
-    console.log('Background fetch unregistered');
+    // TODO: Uncomment after installing expo-background-task
+    // await BackgroundTask.unregisterTaskAsync(BACKGROUND_FETCH_TASK);
+    console.log('Background task unregistration pending - install expo-background-task first');
   } catch (error) {
-    console.error('Error unregistering background fetch:', error);
+    console.error('Error unregistering background task:', error);
+  }
+}
+
+/**
+ * Check if background task is registered
+ */
+export async function isBackgroundTaskRegistered(): Promise<boolean> {
+  try {
+    return await TaskManager.isTaskRegisteredAsync(BACKGROUND_FETCH_TASK);
+  } catch (error) {
+    console.error('Error checking background task status:', error);
+    return false;
   }
 }
 

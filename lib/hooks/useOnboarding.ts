@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getOrCreateUser } from '@/lib/services/userService';
-import User from '@/lib/db/models/User';
+import type { User } from '@/lib/db/types';
 
 /**
  * Check if user needs onboarding (has default values)
@@ -26,9 +26,7 @@ export function useOnboarding() {
 
       // Also check if created_at and updated_at are very close (same second)
       // which indicates a fresh user
-      const timeDiff = Math.abs(
-        user.createdAt.getTime() - user.updatedAt.getTime()
-      );
+      const timeDiff = Math.abs(user.createdAt - user.updatedAt);
       const isNewUser = timeDiff < 1000; // Less than 1 second difference
 
       setNeedsOnboarding(hasDefaultValues && isNewUser);
@@ -46,4 +44,3 @@ export function useOnboarding() {
     refresh: checkOnboardingStatus,
   };
 }
-

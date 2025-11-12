@@ -14,8 +14,10 @@
         "UIBackgroundModes": [
           "fetch",
           "remote-notification",
-          "fetch",
-          "remote-notification"
+          "processing"
+        ],
+        "BGTaskSchedulerPermittedIdentifiers": [
+          "com.expo.modules.backgroundtask.processing"
         ],
         "NSLocationWhenInUseUsageDescription": "Watery needs your location to determine local weather conditions for accurate water intake recommendations.",
         "NSLocationAlwaysAndWhenInUseUsageDescription": "Watery needs your location to provide weather-based hydration recommendations in the background."
@@ -64,11 +66,12 @@
         }
       ],
       "expo-sqlite",
-      "@morrowdigital/watermelondb-expo-plugin"
+      "./withPrivacyManifest",
+      "expo-background-task"
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true
+      "reactCompiler": false
     },
     "extra": {
       "router": {},

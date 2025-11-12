@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getUserAchievements, checkAndUnlockAchievements } from '@/lib/services/achievementService';
-import Achievement from '@/lib/db/models/Achievement';
-import type { AchievementType } from '@/lib/db/models/Achievement';
+import type { Achievement, AchievementType } from '@/lib/db/types';
 
 export function useAchievements(userId: string) {
   const [achievements, setAchievements] = useState<Achievement[]>([]);

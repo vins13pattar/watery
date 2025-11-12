@@ -28,20 +28,20 @@ export function StatsCard({
   };
 
   return (
-    <Card className={cn('', className)}>
-      <CardContent className="p-4">
+    <Card className={cn('border-0 bg-white shadow-md dark:bg-gray-900', className)}>
+      <CardContent className="p-5 tablet:p-6">
         <View className="flex-row items-start justify-between">
           <View className="flex-1">
-            <Text className="mb-1 text-xs font-medium text-gray-600 dark:text-gray-400">
+            <Text className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
               {title}
             </Text>
-            <Text className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+            <Text className="mb-1 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100">
               {typeof value === 'number' ? formatWaterAmount(value) : value}
             </Text>
             {subtitle && (
               <Text
                 className={cn(
-                  'mt-1 text-xs',
+                  'mt-1 text-xs font-medium',
                   trend ? trendColors[trend] : 'text-gray-500 dark:text-gray-500'
                 )}
               >
@@ -50,7 +50,7 @@ export function StatsCard({
             )}
           </View>
           {icon && (
-            <View className="ml-2">
+            <View className="ml-3 h-12 w-12 items-center justify-center rounded-xl bg-gray-100 dark:bg-gray-800">
               <Text className="text-2xl">{icon}</Text>
             </View>
           )}

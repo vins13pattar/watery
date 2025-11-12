@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { getWeatherData } from '@/lib/services/weatherService';
 import { getCurrentLocation } from '@/lib/services/locationService';
 import type { WeatherData } from '@/lib/services/weatherService';
-import type { ClimateType } from '@/lib/db/models/User';
+import type { ClimateType } from '@/lib/db/types';
 
 export function useWeather() {
   const [weather, setWeather] = useState<WeatherData | null>(null);

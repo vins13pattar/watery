@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getComparisonData } from '@/lib/services/comparisonService';
 import type { ComparisonData } from '@/lib/services/comparisonService';
-import User from '@/lib/db/models/User';
+import type { User } from '@/lib/db/types';
 
 export function useComparison(user: User | null) {
   const [data, setData] = useState<ComparisonData | null>(null);
