@@ -3,7 +3,6 @@ import { View, Text, ScrollView } from 'react-native';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Platform } from 'react-native';
 // @ts-ignore - Picker may not have types
 import { Picker } from '@react-native-picker/picker';
 import type { ActivityLevel, ClimateType } from '@/lib/db/types';

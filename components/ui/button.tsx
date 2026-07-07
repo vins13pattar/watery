@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Pressable, Text, View, type PressableProps } from 'react-native';
+import { Pressable, Text, type PressableProps } from 'react-native';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends PressableProps {

@@ -7,6 +7,7 @@ import * as React from 'react';
 import 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import '../global.css';
+import '@/lib/utils/nativewind-interop';
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -26,6 +27,9 @@ export default function RootLayout() {
         await registerBackgroundFetch();
         // Import notification service to initialize notification handler
         await import('@/lib/services/notificationService');
+        // Refresh the home-screen widget with the latest data (no-op off Android)
+        const { syncWidgetData } = await import('@/lib/services/widgetService');
+        syncWidgetData().catch(() => {});
       } catch (error) {
         console.error('Error initializing app:', error);
       }
@@ -43,7 +47,7 @@ export default function RootLayout() {
     } else if (!needsOnboarding && inOnboardingGroup) {
       router.replace('/(tabs)');
     }
-  }, [needsOnboarding, onboardingLoading, segments]);
+  }, [needsOnboarding, onboardingLoading, segments, router]);
 
   return (
     <>

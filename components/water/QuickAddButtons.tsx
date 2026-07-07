@@ -1,5 +1,6 @@
 import { GLASS_SIZES } from '@/constants/glassSizes';
 import { cn } from '@/lib/utils';
+import { cssInterop } from 'nativewind';
 import { formatWaterAmount } from '@/lib/utils/calculations';
 import * as Haptics from 'expo-haptics';
 import * as React from 'react';
@@ -7,12 +8,15 @@ import { Pressable, Text, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
   withSequence,
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+// Register with NativeWind so className works on this animated component on all platforms
+cssInterop(AnimatedPressable, { className: 'style' });
 
 export interface QuickAddButtonsProps {
   onAddWater: (amountMl: number, glassSizeId?: string) => void;
@@ -54,25 +58,27 @@ function GlassButton({
   onPress: () => void;
 }) {
   const scale = useSharedValue(1);
-  const opacity = useSharedValue(1);
+  const opacity = useSharedValue(0);
 
   React.useEffect(() => {
-    opacity.value = withTiming(1, { duration: 300, delay: index * 50 });
-  }, []);
+    opacity.set(withDelay(index * 50, withTiming(1, { duration: 300 })));
+  }, [index, opacity]);
 
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-    opacity: opacity.value,
+    transform: [{ scale: scale.get() }],
+    opacity: opacity.get(),
   }));
 
   const handlePressIn = () => {
-    scale.value = withSpring(0.95, { damping: 15, stiffness: 300 });
+    scale.set(withSpring(0.95, { damping: 15, stiffness: 300 }));
   };
 
   const handlePressOut = () => {
-    scale.value = withSequence(
-      withSpring(1.05, { damping: 15, stiffness: 300 }),
-      withSpring(1, { damping: 15, stiffness: 300 })
+    scale.set(
+      withSequence(
+        withSpring(1.05, { damping: 15, stiffness: 300 }),
+        withSpring(1, { damping: 15, stiffness: 300 })
+      )
     );
   };
 
@@ -81,7 +87,7 @@ function GlassButton({
       onPress={onPress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
-      style={[animatedStyle, { width: '48%' }]}
+      style={[animatedStyle, { width: '47%' }]}
       className={cn(
         'items-center justify-center rounded-2xl border-2',
         'border-cyan-500 bg-cyan-100',

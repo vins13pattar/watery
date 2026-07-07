@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ScrollView, View, Text, ActivityIndicator } from 'react-native';
+import { ScrollView, View, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { DailyChart } from '@/components/reports/DailyChart';
 import { WeeklyTrend } from '@/components/reports/WeeklyTrend';
@@ -28,10 +28,12 @@ const ReportsSkeleton = React.memo(() => (
     </View>
   </ScrollView>
 ));
+ReportsSkeleton.displayName = 'ReportsSkeleton';
+
 
 export default function ReportsScreen() {
   const { user, loading: userLoading } = useUser();
-  const { currentStreak, longestStreak } = useStreaks(user?.id || '');
+  const { longestStreak } = useStreaks(user?.id || '');
   const {
     dailyData,
     weeklyData,
@@ -47,7 +49,7 @@ export default function ReportsScreen() {
     if (user) {
       setDailyGoal(user.dailyGoalMl);
     }
-  }, [user]);
+  }, [user, setDailyGoal]);
 
   if (userLoading || reportsLoading) {
     return (

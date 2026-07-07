@@ -115,7 +115,7 @@ export function ComparisonDashboard({
 
         <View className="rounded-lg bg-primary-50 p-3 dark:bg-primary-900/20">
           <Text className="text-center text-sm text-gray-700 dark:text-gray-300">
-            You're{' '}
+            You&apos;re{' '}
             <Text className="font-semibold">
               {isAboveAverage ? 'above' : 'below'}
             </Text>{' '}

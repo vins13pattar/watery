@@ -1,26 +1,26 @@
 # 💧 Watery - Water Intake Tracking App
 
-A beautiful, gamified water intake tracking app built with Expo React Native. Stay hydrated with fun streaks, achievements, and insights powered by real-time weather data.
+A beautiful, gamified water intake tracking app built with Expo React Native. Stay hydrated with fun streaks, achievements, insights powered by real-time weather data — and a home-screen widget for one-tap logging.
 
 ![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)
 ![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![WatermelonDB](https://img.shields.io/badge/WatermelonDB-FF6B9D?style=for-the-badge)
+![SQLite](https://img.shields.io/badge/Expo_SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 
 ## ✨ Features
 
 ### 🎯 Core Functionality
 - **Easy Water Logging**: Quick-add buttons and manual input for tracking water intake
+- **Home-Screen Widget** (Android): See today's progress and log 250ml with one tap — without opening the app ([widget guide](docs/WIDGET.md))
 - **Smart Goal Calculation**: Personalized daily water goals based on weight, height, age, activity level, and climate
-- **Offline-First**: Works completely offline with WatermelonDB for data persistence
+- **Offline-First**: Works completely offline with Expo SQLite for data persistence
 - **Climate-Aware**: Automatic water goal adjustments based on local weather via OpenWeather API
-- **Background Sync**: Automatic data synchronization even when the app is closed
+- **Background Sync**: Periodic background task (WorkManager on Android, BGTaskScheduler on iOS) keeps weather, cloud sync, and the widget up to date
 
 ### 🎮 Gamification
 - **Streak Tracking**: Build daily streaks with visual fire indicators
 - **Achievement Badges**: Unlock badges for milestones (7-day streak, perfect week, hydration master)
-- **XP & Leveling**: Earn experience points and level up to unlock new themes
-- **Weekly Challenges**: Participate in weekly hydration challenges
+- **XP & Leveling**: Earn experience points and level up
 - **Celebration Animations**: Enjoy confetti and haptic feedback on milestones
 
 ### 📊 Analytics & Reports
@@ -28,30 +28,28 @@ A beautiful, gamified water intake tracking app built with Expo React Native. St
 - **Trend Analysis**: View weekly and monthly trends
 - **Heat Map Calendar**: See your hydration consistency at a glance
 - **Statistics Dashboard**: Track your average intake, best streak, and total water consumed
-- **Anonymous Comparison**: Compare your habits with similar users in your demographic
-- **Percentile Rankings**: See where you rank among similar users
+- **Anonymous Comparison**: Compare your habits with similar users in your demographic (requires cloud sync)
 
 ### 🎨 User Experience
 - **Beautiful UI**: Modern, water-themed design with smooth animations
 - **Dark Mode**: Full dark mode support
 - **Responsive**: Works seamlessly on phones, tablets, laptops, and desktops
 - **Haptic Feedback**: Tactile responses for better engagement
-- **Smart Notifications**: Customizable hydration reminders
+- **Smart Notifications**: Customizable daily hydration reminders
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
 - Node.js 18+ and npm
-- Expo CLI (`npm install -g expo-cli`)
-- iOS Simulator (for macOS) or Android Studio (for Android development)
-- OpenWeather API key ([Get one here](https://openweathermap.org/api))
+- iOS Simulator (macOS) or Android Studio (for Android development)
+- OpenWeather API key ([Get one here](https://openweathermap.org/api)) — optional, for weather-based goals
 
 ### Installation
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/yourusername/watery.git
+   git clone https://github.com/vins13pattar/watery.git
    cd watery
    ```
 
@@ -60,12 +58,9 @@ A beautiful, gamified water intake tracking app built with Expo React Native. St
    npm install
    ```
 
-3. Set up environment variables
-   ```bash
-   cp .env.example .env
-   ```
-   
-   Edit `.env` and add your OpenWeather API key:
+3. Set up environment variables (optional)
+
+   Create a `.env` file with your OpenWeather API key:
    ```
    EXPO_PUBLIC_OPENWEATHER_API_KEY=your_api_key_here
    EXPO_PUBLIC_CLOUD_API_URL=https://your-api-url.com (optional)
@@ -81,48 +76,73 @@ A beautiful, gamified water intake tracking app built with Expo React Native. St
    - Press `i` for iOS simulator
    - Press `a` for Android emulator
    - Press `w` for web browser
-   - Scan QR code with Expo Go app on your device
+
+> **Note:** The home-screen widget and background tasks use native code, so
+> they require a development build (`npx expo run:android` / `npx expo run:ios`)
+> rather than Expo Go. Everything else works in Expo Go.
+
+### Useful scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | Start the Expo dev server |
+| `npm run android` | Build & run the Android dev build (includes widget) |
+| `npm run ios` | Build & run the iOS dev build |
+| `npm run web` | Run in the browser |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check (`tsc --noEmit`) |
 
 ## 📱 Platform Support
 
 - ✅ iOS
-- ✅ Android
+- ✅ Android (incl. home-screen widget)
 - ✅ Web
 - ✅ Tablet (iOS & Android)
 - ✅ Desktop (via web)
 
 ## 🏗️ Architecture
 
-- **Framework**: Expo React Native with Expo Router
-- **Database**: WatermelonDB (offline-first with sync capabilities)
+- **Framework**: Expo (SDK 57) with Expo Router
+- **Database**: Expo SQLite (offline-first, works on iOS/Android/web via wasm)
 - **Styling**: NativeWind (Tailwind CSS for React Native)
 - **Components**: Custom shadcn-style component library
-- **State Management**: React Hooks + WatermelonDB Observables
+- **State Management**: React hooks + repository/service layers over SQLite
 - **Charts**: Victory Native
 - **Animations**: React Native Reanimated
+- **Widget**: react-native-android-widget (JSX-rendered Android RemoteViews)
+- **Background work**: expo-background-task + expo-task-manager
 
 ## 📁 Project Structure
 
 ```
 app/                    # Expo Router app directory
-├── (tabs)/            # Tab navigation screens
+├── (tabs)/            # Tab navigation screens (home, reports, achievements, profile)
 ├── onboarding/        # Onboarding flow
 └── settings/          # Settings screens
 
 lib/
-├── db/                # WatermelonDB database setup
-│   └── models/        # Database models
-├── services/          # Business logic services
+├── db/                # Expo SQLite setup, types, and repositories
+│   └── repositories/  # Data access (users, intakes, streaks, achievements)
+├── services/          # Business logic (water, streaks, weather, widget, sync…)
 ├── hooks/             # Custom React hooks
+├── tasks/             # Background task definitions
+├── widgets/           # Widget task handler (headless)
 ├── utils/             # Utility functions
-└── api/               # API client configuration
+└── api/               # Cloud API client
 
 components/
 ├── ui/                # Base UI components
 ├── water/             # Water tracking components
 ├── gamification/      # Gamification components
 ├── reports/           # Analytics components
-└── profile/           # Profile components
+├── profile/           # Profile components
+└── widget/            # Home-screen widget UI (widget primitives only)
+
+docs/
+├── WIDGET.md          # Home-screen widget guide
+└── archive/           # Historical migration/design notes
+
+index.js               # App entry: expo-router + widget task handler registration
 ```
 
 ## 🔧 Configuration
@@ -132,6 +152,19 @@ components/
 1. Sign up at [OpenWeatherMap](https://openweathermap.org/api)
 2. Get your free API key
 3. Add it to `.env` as `EXPO_PUBLIC_OPENWEATHER_API_KEY`
+
+Without a key the app still works — it just skips weather-based goal adjustments.
+
+### Home-Screen Widget
+
+The Android widget is configured via the `react-native-android-widget` config
+plugin in `app.json` and documented in [docs/WIDGET.md](docs/WIDGET.md).
+After changing widget configuration, regenerate native projects:
+
+```bash
+npx expo prebuild --platform android
+npx expo run:android
+```
 
 ### Cloud Sync (Optional)
 
@@ -157,13 +190,14 @@ This project is open source and available under the [MIT License](LICENSE).
 ## 🙏 Acknowledgments
 
 - [Expo](https://expo.dev/) for the amazing framework
-- [WatermelonDB](https://nozbe.github.io/WatermelonDB/) for the reactive database
 - [NativeWind](https://www.nativewind.dev/) for Tailwind CSS support
+- [react-native-android-widget](https://saleksovski.github.io/react-native-android-widget/) for widget rendering
 - [OpenWeather](https://openweathermap.org/) for weather data
 
 ## 📝 Roadmap
 
-- [ ] Widget support (iOS & Android)
+- [x] Widget support (Android)
+- [ ] Widget support (iOS via WidgetKit / expo-apple-targets)
 - [ ] Apple Health / Google Fit integration
 - [ ] Social features (friends, challenges)
 - [ ] Custom themes and personalization
@@ -172,7 +206,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 💬 Support
 
-If you encounter any issues or have questions, please [open an issue](https://github.com/yourusername/watery/issues) on GitHub.
+If you encounter any issues or have questions, please [open an issue](https://github.com/vins13pattar/watery/issues) on GitHub.
 
 ---
 

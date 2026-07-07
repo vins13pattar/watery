@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatWaterAmount } from '@/lib/utils/calculations';
 
 export interface WeeklyTrendProps {
-  data: Array<{ week: string; average: number; goal: number }>;
+  data: { week: string; average: number; goal: number }[];
   className?: string;
 }
 
@@ -48,10 +48,6 @@ export function WeeklyTrend({ data, className }: WeeklyTrendProps) {
     y: item.goal,
   }));
 
-  const maxY = Math.max(
-    ...chartData.map((d) => d.y),
-    ...goalData.map((d) => d.y)
-  ) * 1.2;
 
   return (
     <Card className={className}>

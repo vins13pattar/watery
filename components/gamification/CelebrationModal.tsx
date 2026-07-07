@@ -9,7 +9,6 @@ import Animated, {
   withSpring,
   withRepeat,
   withTiming,
-  interpolate,
 } from 'react-native-reanimated';
 
 export interface CelebrationModalProps {
@@ -43,7 +42,7 @@ export function CelebrationModal({
       scale.value = 0;
       rotation.value = 0;
     }
-  }, [open]);
+  }, [open, rotation, scale]);
 
   const animatedStyle = useAnimatedStyle(() => {
     return {

@@ -4,10 +4,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { getOrCreateUser, updateUser } from '@/lib/services/userService';
 import { useRouter } from 'expo-router';
 import * as React from 'react';
-import { Dimensions, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
-const { width } = Dimensions.get('window');
 
 export default function OnboardingScreen() {
   const router = useRouter();
@@ -98,7 +96,7 @@ export default function OnboardingScreen() {
             <Card className="w-full max-w-md border-0 bg-white/95 shadow-2xl backdrop-blur-xl dark:bg-gray-900/95">
               <CardContent className="p-8 tablet:p-10">
                 <Text className="mb-3 text-center text-2xl font-black text-gray-900 dark:text-white">
-                  Let's Get Started
+                  Let&apos;s Get Started
                 </Text>
                 <Text className="mb-8 text-center text-base leading-relaxed text-gray-600 dark:text-gray-400">
                   Personalize your hydration goals in just a few steps
@@ -138,7 +136,7 @@ export default function OnboardingScreen() {
           </Text>
           
           <Text className="max-w-2xl text-xl leading-relaxed text-gray-700 tablet:text-2xl dark:text-gray-300">
-            We'll calculate your optimal daily hydration goal based on your unique profile
+            We&apos;ll calculate your optimal daily hydration goal based on your unique profile
           </Text>
         </View>
 
@@ -162,7 +160,7 @@ export default function OnboardingScreen() {
             🎯 Why we need this
           </Text>
           <Text className="text-base leading-relaxed text-gray-700 dark:text-gray-300">
-            Your weight, activity level, and climate help us calculate an accurate daily water intake goal that's perfectly tailored to your needs.
+            Your weight, activity level, and climate help us calculate an accurate daily water intake goal that&apos;s perfectly tailored to your needs.
           </Text>
         </View>
       </ScrollView>

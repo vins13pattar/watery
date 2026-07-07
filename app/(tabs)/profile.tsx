@@ -210,7 +210,7 @@ export default function ProfileScreen() {
             💡 Pro Tip
           </Text>
           <Text className="text-base leading-relaxed text-gray-700 dark:text-gray-300">
-            Adjust your profile details regularly to ensure accurate hydration goals. Your body's needs change with seasons, activity levels, and lifestyle!
+            Adjust your profile details regularly to ensure accurate hydration goals. Your body&apos;s needs change with seasons, activity levels, and lifestyle!
           </Text>
         </View>
       </ScrollView>

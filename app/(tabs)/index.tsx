@@ -18,14 +18,16 @@ const SkeletonCard = React.memo(() => (
     <View className="h-6 w-2/3 rounded-lg bg-gray-200 dark:bg-gray-700" />
   </View>
 ));
+SkeletonCard.displayName = 'SkeletonCard';
+
 
 export default function HomeScreen() {
   const { user, loading: userLoading } = useUser();
-  const { currentIntake, totalXP, loading: intakeLoading, addWater } = useWaterIntake(
+  const { currentIntake, totalXP, addWater } = useWaterIntake(
     user?.id || '',
     new Date()
   );
-  const { currentStreak, longestStreak, loading: streaksLoading } = useStreaks(
+  const { currentStreak, longestStreak } = useStreaks(
     user?.id || ''
   );
   const [celebrationOpen, setCelebrationOpen] = React.useState(false);
@@ -197,7 +199,7 @@ export default function HomeScreen() {
         {/* Quick Insights - New Section */}
         <View className="rounded-3xl bg-white/60 p-6 backdrop-blur-lg dark:bg-gray-900/60">
           <Text className="mb-5 text-xl font-black text-gray-900 dark:text-white">
-            💡 Today's Insight
+            💡 Today&apos;s Insight
           </Text>
           <Text className="text-base leading-relaxed text-gray-700 dark:text-gray-300">
             {progress >= 100

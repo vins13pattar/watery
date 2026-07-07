@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { View, ScrollView } from 'react-native';
 import { Card, CardContent } from '@/components/ui/card';
 import { WaterProgressBar } from './WaterProgressBar';
 import { WaterLevelIndicator } from './WaterLevelIndicator';

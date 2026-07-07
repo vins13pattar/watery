@@ -6,14 +6,20 @@ import * as Location from 'expo-location';
 export async function requestLocationPermissions(): Promise<boolean> {
   try {
     const { status } = await Location.requestForegroundPermissionsAsync();
-    
+
     if (status !== 'granted') {
       return false;
     }
-    
-    // Request background permission if needed
-    const { status: backgroundStatus } = await Location.requestBackgroundPermissionsAsync();
-    return backgroundStatus === 'granted';
+
+    // Background permission improves weather updates but is optional —
+    // foreground access is enough to fetch the current location.
+    try {
+      await Location.requestBackgroundPermissionsAsync();
+    } catch {
+      // Background permission unavailable (e.g. web) — ignore
+    }
+
+    return true;
   } catch (error) {
     console.error('Error requesting location permissions:', error);
     return false;
@@ -43,12 +49,18 @@ export async function getCurrentLocation(): Promise<Location.LocationObject | nu
       return null;
     }
     
+    // Accept a cached location up to 5 minutes old before requesting a fresh fix
+    const lastKnown = await Location.getLastKnownPositionAsync({
+      maxAge: 300000,
+    });
+    if (lastKnown) {
+      return lastKnown;
+    }
+
     const location = await Location.getCurrentPositionAsync({
       accuracy: Location.Accuracy.Balanced,
-      timeout: 10000, // 10 second timeout
-      maximumAge: 300000, // Accept location up to 5 minutes old
     });
-    
+
     return location;
   } catch (error: any) {
     // Handle specific error codes

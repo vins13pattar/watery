@@ -72,18 +72,13 @@ export function WaterLevelIndicator({ current, goal, className }: WaterLevelIndi
         
         {/* Goal marker line */}
         {percentage < 100 && (
-          <View
-            className="absolute left-0 right-0 h-1 bg-cyan-600/70 dark:bg-cyan-500/60"
-            style={{ bottom: `${(goal / goal) * 100}%` }}
-          />
+          <View className="absolute left-0 right-0 top-0 h-1 bg-cyan-600/70 dark:bg-cyan-500/60" />
         )}
 
         {/* Subtle pattern overlay */}
-        <View className="absolute inset-0 opacity-5" 
-          style={{
-            backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)',
-            backgroundSize: '20px 20px',
-          }}
+        <View
+          className="absolute inset-0 opacity-5"
+          style={{ backgroundColor: 'rgba(255, 255, 255, 0.15)' }}
         />
       </View>
     </View>
