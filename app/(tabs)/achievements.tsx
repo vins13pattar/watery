@@ -26,6 +26,8 @@ const AchievementsSkeleton = React.memo(() => (
     </View>
   </ScrollView>
 ));
+AchievementsSkeleton.displayName = 'AchievementsSkeleton';
+
 
 export default function AchievementsScreen() {
   const { user, loading: userLoading } = useUser();
@@ -38,8 +40,6 @@ export default function AchievementsScreen() {
       </SafeAreaView>
     );
   }
-
-  const unlockedTypes = new Set(achievements.map((a) => a.achievementType));
   const allAchievements = Object.values(ACHIEVEMENTS);
 
   const completionPercentage = Math.round((achievements.length / allAchievements.length) * 100);
@@ -243,7 +243,7 @@ export default function AchievementsScreen() {
               🚀 Keep Going!
             </Text>
             <Text className="text-center text-base leading-relaxed text-gray-700 dark:text-gray-300">
-              You're doing great! Stay consistent with your hydration goals to unlock {allAchievements.length - achievements.length} more achievement{allAchievements.length - achievements.length !== 1 ? 's' : ''}.
+              You&apos;re doing great! Stay consistent with your hydration goals to unlock {allAchievements.length - achievements.length} more achievement{allAchievements.length - achievements.length !== 1 ? 's' : ''}.
             </Text>
           </View>
         <View className="pb-12" />

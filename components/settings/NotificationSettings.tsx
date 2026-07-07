@@ -1,11 +1,10 @@
 import * as React from 'react';
-import { View, Text, ScrollView, Switch, Alert } from 'react-native';
+import { View, Text, Switch, Alert } from 'react-native';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { useNotifications } from '@/lib/hooks/useNotifications';
-import { cn } from '@/lib/utils';
 import { isValidTimeFormat } from '@/lib/utils/validators';
 
 export function NotificationSettings() {
@@ -71,7 +70,7 @@ export function NotificationSettings() {
       setSaving(true);
       await updateReminders(localReminderTimes);
       Alert.alert('Success', 'Reminder settings saved!');
-    } catch (error) {
+    } catch {
       Alert.alert('Error', 'Failed to save reminder settings. Please try again.');
     } finally {
       setSaving(false);

@@ -1,4 +1,4 @@
-import type { ActivityLevel, ClimateType } from '@/lib/db/models/User';
+import type { ActivityLevel, ClimateType } from '@/lib/db/types';
 
 /**
  * Calculate daily water goal in milliliters based on user attributes

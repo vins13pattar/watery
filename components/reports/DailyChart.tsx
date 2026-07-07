@@ -6,7 +6,7 @@ import { formatWaterAmount } from '@/lib/utils/calculations';
 import { formatDate } from '@/lib/utils/dateUtils';
 
 export interface DailyChartProps {
-  data: Array<{ date: Date; amount: number }>;
+  data: { date: Date; amount: number }[];
   goal?: number;
   className?: string;
 }
@@ -38,8 +38,6 @@ export function DailyChart({ data, goal, className }: DailyChartProps) {
     y: item.amount,
     label: formatWaterAmount(item.amount),
   }));
-
-  const maxY = Math.max(...chartData.map((d) => d.y), goal || 0) * 1.2;
 
   return (
     <Card className={className}>

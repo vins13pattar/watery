@@ -5,7 +5,6 @@ import {
   calculateLevel,
   getXPForNextLevel,
   getXPProgress,
-  calculateXP,
 } from '@/lib/utils/calculations';
 
 export interface XPBarProps {

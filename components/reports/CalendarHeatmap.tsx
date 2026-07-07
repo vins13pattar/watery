@@ -1,12 +1,11 @@
 import * as React from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { formatDate, getDayRange } from '@/lib/utils/dateUtils';
 import { cn } from '@/lib/utils';
-import { startOfMonth, endOfMonth, eachDayOfInterval, format, isSameDay } from 'date-fns';
+import { startOfMonth, endOfMonth, eachDayOfInterval, isSameDay } from 'date-fns';
 
 export interface CalendarHeatmapProps {
-  data: Array<{ date: Date; amount: number; goal: number }>;
+  data: { date: Date; amount: number; goal: number }[];
   className?: string;
 }
 

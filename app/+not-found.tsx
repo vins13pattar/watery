@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { View, Text } from 'react-native';
+import { Text } from 'react-native';
 import { Link, Stack } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/ui/button';
@@ -13,7 +13,7 @@ export default function NotFoundScreen() {
         Page Not Found
       </Text>
       <Text className="mb-6 text-center text-gray-700 dark:text-gray-300">
-        The page you're looking for doesn't exist.
+        The page you&apos;re looking for doesn&apos;t exist.
       </Text>
       <Link href="/(tabs)" asChild>
         <Button>Go Home</Button>

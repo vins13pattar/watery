@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { formatWaterAmount } from '@/lib/utils/calculations';
 import { config } from '@/constants/config';
-import { cn } from '@/lib/utils';
 
 export interface GoalSettingsProps {
   currentGoal: number;

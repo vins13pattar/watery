@@ -1,4 +1,4 @@
-import type { AchievementType } from '@/lib/db/models/Achievement';
+import type { AchievementType } from '@/lib/db/types';
 
 export interface AchievementDefinition {
   type: AchievementType;

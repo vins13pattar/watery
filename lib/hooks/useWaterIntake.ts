@@ -4,6 +4,7 @@ import { updateStreak } from '@/lib/services/streakService';
 import { checkAndUnlockAchievements } from '@/lib/services/achievementService';
 import { calculateXP } from '@/lib/utils/calculations';
 import { dataCache, createCacheKey } from '@/lib/utils/cache';
+import { syncWidgetData } from '@/lib/services/widgetService';
 
 export function useWaterIntake(userId?: string | null, date: Date = new Date()) {
   const [currentIntake, setCurrentIntake] = useState(0);
@@ -78,6 +79,10 @@ export function useWaterIntake(userId?: string | null, date: Date = new Date()) 
       dataCache.invalidatePattern(`streaks:${userId}`);
       
       await loadWaterIntake();
+
+      // Keep the home-screen widget in sync (fire and forget)
+      syncWidgetData().catch(() => {});
+
       // Return achievement type if unlocked
       const unlocked = await checkAndUnlockAchievements(userId);
       return unlocked.length > 0 ? unlocked[unlocked.length - 1].achievementType : null;

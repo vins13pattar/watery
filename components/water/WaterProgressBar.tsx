@@ -21,7 +21,7 @@ export function WaterProgressBar({ current, goal, className }: WaterProgressBarP
 
   React.useEffect(() => {
     scale.value = withTiming(current >= goal ? 1.05 : 1, { duration: 300 });
-  }, [percentage, current, goal]);
+  }, [current, goal, scale]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],

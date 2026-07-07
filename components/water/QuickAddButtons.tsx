@@ -7,6 +7,7 @@ import { Pressable, Text, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
   withSequence,
   withSpring,
   withTiming,
@@ -54,11 +55,11 @@ function GlassButton({
   onPress: () => void;
 }) {
   const scale = useSharedValue(1);
-  const opacity = useSharedValue(1);
+  const opacity = useSharedValue(0);
 
   React.useEffect(() => {
-    opacity.value = withTiming(1, { duration: 300, delay: index * 50 });
-  }, []);
+    opacity.value = withDelay(index * 50, withTiming(1, { duration: 300 }));
+  }, [index, opacity]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],

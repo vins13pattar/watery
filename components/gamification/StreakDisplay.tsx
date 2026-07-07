@@ -30,7 +30,7 @@ export function StreakDisplay({
         true
       );
     }
-  }, [currentStreak]);
+  }, [currentStreak, fireAnimation]);
 
   const fireStyle = useAnimatedStyle(() => {
     const scale = interpolate(fireAnimation.value, [0, 1], [1, 1.1]);
