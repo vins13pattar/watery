@@ -7,6 +7,32 @@ A beautiful, gamified water intake tracking app built with Expo React Native. St
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![SQLite](https://img.shields.io/badge/Expo_SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 
+## 📸 Screenshots
+
+| Onboarding | Home | Quick Add | Achievement Unlocked |
+| :---: | :---: | :---: | :---: |
+| ![Onboarding](docs/screenshots/onboarding.png) | ![Home](docs/screenshots/home.png) | ![Quick Add](docs/screenshots/quick-add.png) | ![Celebration](docs/screenshots/celebration.png) |
+
+| Reports | Achievements | Profile | Dark Mode |
+| :---: | :---: | :---: | :---: |
+| ![Reports](docs/screenshots/reports.png) | ![Achievements](docs/screenshots/achievements.png) | ![Profile](docs/screenshots/profile.png) | ![Dark Mode](docs/screenshots/home-dark.png) |
+
+## 🌐 Live Demo (GitHub Pages)
+
+The repo ships with a workflow ([`deploy-pages.yml`](.github/workflows/deploy-pages.yml)) that
+builds the web app and deploys it to GitHub Pages on every push to `main`.
+
+**One-time setup:** in the repo go to **Settings → Pages** and set **Source** to
+**GitHub Actions**. After the next push to `main` (or a manual run of the
+*Deploy web demo to GitHub Pages* workflow), the demo will be live at:
+
+**https://vins13pattar.github.io/watery/**
+
+The workflow handles the Pages subpath (`baseUrl`) and injects
+[`coi-serviceworker`](https://github.com/gzuidhof/coi-serviceworker) so
+expo-sqlite's wasm build gets the cross-origin isolation it needs — GitHub
+Pages can't send COOP/COEP headers itself.
+
 ## ✨ Features
 
 ### 🎯 Core Functionality
