@@ -22,10 +22,18 @@ export function NotificationSettings() {
   const [localReminderTimes, setLocalReminderTimes] = React.useState(reminderTimes);
   const [saving, setSaving] = React.useState(false);
 
-  React.useEffect(() => {
+  // Mirror upstream permission/reminder changes into local editable state
+  // (state-adjustment-during-render pattern)
+  const [prevPermission, setPrevPermission] = React.useState(permissionGranted);
+  if (prevPermission !== permissionGranted) {
+    setPrevPermission(permissionGranted);
     setEnabled(permissionGranted);
+  }
+  const [prevReminderTimes, setPrevReminderTimes] = React.useState(reminderTimes);
+  if (prevReminderTimes !== reminderTimes) {
+    setPrevReminderTimes(reminderTimes);
     setLocalReminderTimes(reminderTimes);
-  }, [permissionGranted, reminderTimes]);
+  }
 
   const handleToggleEnabled = async (value: boolean) => {
     if (value && !permissionGranted) {

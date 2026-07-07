@@ -7,6 +7,7 @@ import * as React from 'react';
 import 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import '../global.css';
+import '@/lib/utils/nativewind-interop';
 
 export const unstable_settings = {
   anchor: '(tabs)',

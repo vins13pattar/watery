@@ -102,7 +102,7 @@ A beautiful, gamified water intake tracking app built with Expo React Native. St
 
 ## 🏗️ Architecture
 
-- **Framework**: Expo (SDK 54) with Expo Router
+- **Framework**: Expo (SDK 57) with Expo Router
 - **Database**: Expo SQLite (offline-first, works on iOS/Android/web via wasm)
 - **Styling**: NativeWind (Tailwind CSS for React Native)
 - **Components**: Custom shadcn-style component library

@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import * as TaskManager from 'expo-task-manager';
 import * as BackgroundTask from 'expo-background-task';
 import * as Location from 'expo-location';
@@ -82,6 +83,9 @@ TaskManager.defineTask(LOCATION_TASK, async ({ data, error }) => {
  * Utilizes WorkManager on Android and BGTaskScheduler on iOS
  */
 export async function registerBackgroundFetch(): Promise<void> {
+  if (Platform.OS === 'web') {
+    return; // Background tasks are not supported on web
+  }
   try {
     await BackgroundTask.registerTaskAsync(BACKGROUND_FETCH_TASK, {
       minimumInterval: 15, // minutes (minimum allowed is 15 minutes)
@@ -95,6 +99,9 @@ export async function registerBackgroundFetch(): Promise<void> {
  * Unregister background task
  */
 export async function unregisterBackgroundFetch(): Promise<void> {
+  if (Platform.OS === 'web') {
+    return;
+  }
   try {
     await BackgroundTask.unregisterTaskAsync(BACKGROUND_FETCH_TASK);
   } catch (error) {

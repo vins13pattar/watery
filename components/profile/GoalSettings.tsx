@@ -24,9 +24,12 @@ export function GoalSettings({
   const [goal, setGoal] = React.useState(currentGoal.toString());
   const [error, setError] = React.useState<string>('');
 
-  React.useEffect(() => {
+  // Reset the input when the saved goal changes (state-adjustment-during-render pattern)
+  const [prevGoal, setPrevGoal] = React.useState(currentGoal);
+  if (prevGoal !== currentGoal) {
+    setPrevGoal(currentGoal);
     setGoal(currentGoal.toString());
-  }, [currentGoal]);
+  }
 
   const validate = () => {
     const goalNum = parseFloat(goal);
