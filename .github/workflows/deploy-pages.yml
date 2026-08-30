@@ -39,6 +39,11 @@ jobs:
           npm install --no-save coi-serviceworker
           node scripts/pages/inject-coi.js dist "/${GITHUB_REPOSITORY#*/}"
 
+      - name: Inject optional Cloudflare Web Analytics beacon
+        env:
+          CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
+        run: node scripts/pages/inject-analytics.js dist
+
       - name: Add SPA fallback
         run: cp dist/index.html dist/404.html
 
